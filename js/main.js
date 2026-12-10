@@ -122,9 +122,11 @@ const DATA = {
     { title: 'Vice-Captain, School Cricket Team', place: 'Kuliyapitiya Central College', when: 'Extracurricular', lines: [] }
   ],
   certifications: [
-    { title: 'AWS ECS and Docker Training', place: 'KodeKloud' },
-    { title: 'Introduction to LangChain, LangGraph and LangSmith', place: 'LangChain' },
-    { title: 'Intro to Machine Learning, Intermediate Machine Learning, Intro to Deep Learning, Computer Vision', place: 'Kaggle Learn' }
+    { title: 'Introduction to LangChain - Python', place: 'LangChain Academy', url: 'https://academy.langchain.com/certificates/clitm7efjz' },
+    { title: 'Introduction to LangGraph - Python', place: 'LangChain Academy', url: 'https://academy.langchain.com/certificates/biscugrai1' },
+    { title: 'Kubernetes for Beginners', place: 'KodeKloud', url: 'https://kodekloud.com/courses/crash-course-kubernetes-for-absolute-beginners?certificate_id=c6ffe56d-59a4-4168-b628-fe061104c800' },
+    { title: 'Terraform Challenges', place: 'KodeKloud', url: 'https://kodekloud.com/courses/terraform-challenges?certificate_id=6fc2769b-184e-4fde-8d81-681c44069da7' },
+    { title: 'Amazon Elastic Container Service (AWS ECS)', place: 'KodeKloud', url: 'https://kodekloud.com/courses/amazon-elastic-container-service-aws-ecs?certificate_id=a843afad-3f8f-4b74-a8b6-36b4bb02f9ea' }
   ],
 
   // Projects: the only place projects are described. `short` shows on the card, the rest in the details popup.
@@ -267,7 +269,7 @@ function renderContent() {
     <span class="badge badge-green mono">${esc(r.period)}</span>`;
   $('#pipeIntern').innerHTML = stagesHTML(DATA.pipeline.stages, 'in');
   $('#eduList').innerHTML = DATA.education.map((e) => entryHTML(e.when, e.title, e.place, e.lines)).join('');
-  $('#certList').innerHTML = DATA.certifications.map((c) => entryHTML('Certificate', c.title, c.place, [])).join('');
+  $('#certList').innerHTML = DATA.certifications.map((c) => entryHTML('Certificate', c.title, c.place, [], c.url ? linkHTML('View certificate', c.url, 'link-btn cert-link') : '')).join('');
 
   // Projects
   $('#projectsGrid').innerHTML = DATA.projects.map(projectCardHTML).join('');
@@ -288,9 +290,9 @@ function renderContent() {
   $$('.hero-inner > *').forEach((el, i) => el.style.setProperty('--i', i));
 }
 
-function entryHTML(when, title, place, lines) {
+function entryHTML(when, title, place, lines, action = '') {
   return `<li class="entry"><span class="entry-when mono">${esc(when)}</span>
-    <div><h3>${esc(title)}</h3><p class="entry-place mono">${esc(place)}</p>${lines.length ? `<ul>${lines.map((l) => typeof l === 'string' ? `<li>${esc(l)}</li>` : `<li>${esc(l.text)} <span class="rank mono">★ ${esc(l.badge)}</span></li>`).join('')}</ul>` : ''}</div></li>`;
+    <div><h3>${esc(title)}</h3><p class="entry-place mono">${esc(place)}</p>${lines.length ? `<ul>${lines.map((l) => typeof l === 'string' ? `<li>${esc(l)}</li>` : `<li>${esc(l.text)} <span class="rank mono">★ ${esc(l.badge)}</span></li>`).join('')}</ul>` : ''}${action}</div></li>`;
 }
 
 function stagesHTML(stages, key) {
